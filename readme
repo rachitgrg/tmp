@@ -1,1 +1,25 @@
 nvidia-smi; (Get-CimInstance Win32_Processor).NumberOfLogicalProcessors; [math]::Round((Get-CimInstance Win32_ComputerSystem).TotalPhysicalMemory/1GB,1); Get-PSDrive -PSProvider FileSystem; python --version; git --version
+
+Invoke-WebRequest -Uri "https://www.python.org/ftp/python/3.13.1/python-3.13.1-amd64.exe" -OutFile "$env:TEMP\python-3.13.1.exe"
+Start-Process -Wait -FilePath "$env:TEMP\python-3.13.1.exe" -ArgumentList "/quiet InstallAllUsers=0 PrependPath=0 Include_launcher=1"
+
+& "$env:LOCALAPPDATA\Programs\Python\Python313\python.exe" --version
+
+cd C:\Users\admin
+git clone https://github.com/rachitgrg/NLP-research.git
+cd NLP-research
+
+$PY313 = "$env:LOCALAPPDATA\Programs\Python\Python313\python.exe"
+
+# Main GPU environment (.venv)
+& $PY313 -m venv .venv
+.\.venv\Scripts\python -m pip install --upgrade pip
+.\.venv\Scripts\python -m pip install torch==2.11.0 torchvision --index-url https://download.pytorch.org/whl/cu128
+.\.venv\Scripts\python -m pip install -r requirements.txt
+.\.venv\Scripts\python -m spacy download en_core_web_sm
+.\.venv\Scripts\python -c "import torch; print('CUDA:', torch.cuda.is_available(), torch.cuda.get_device_name(0))"
+
+# Chip export & Vela environment (.venv-chip)
+& $PY313 -m venv .venv-chip
+.\.venv-chip\Scripts\python -m pip install --index-url https://pypi.org/simple --extra-index-url https://download.pytorch.org/whl/cpu -r requirements-chip.txt
+.\.venv-chip\Scripts\python -m pip install --no-deps onnx2tf==2.3.15
