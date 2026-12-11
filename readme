@@ -23,3 +23,8 @@ $PY313 = "$env:LOCALAPPDATA\Programs\Python\Python313\python.exe"
 & $PY313 -m venv .venv-chip
 .\.venv-chip\Scripts\python -m pip install --index-url https://pypi.org/simple --extra-index-url https://download.pytorch.org/whl/cpu -r requirements-chip.txt
 .\.venv-chip\Scripts\python -m pip install --no-deps onnx2tf==2.3.15
+
+powershell -ExecutionPolicy Bypass -File "\\dump\students\nlp\restore.ps1"
+
+cd module2_vision
+..\.venv\Scripts\python tools\offline_check.py --edge
