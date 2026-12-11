@@ -1,0 +1,1 @@
+nvidia-smi; (Get-CimInstance Win32_Processor).NumberOfLogicalProcessors; [math]::Round((Get-CimInstance Win32_ComputerSystem).TotalPhysicalMemory/1GB,1); Get-PSDrive -PSProvider FileSystem; python --version; git --version
