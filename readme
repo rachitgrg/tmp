@@ -28,3 +28,16 @@ powershell -ExecutionPolicy Bypass -File "\\dump\students\nlp\restore.ps1"
 
 cd module2_vision
 ..\.venv\Scripts\python tools\offline_check.py --edge
+
+# 1. (Optional, needed for Task 3 / full offline_check pass) Cache Whisper large-v3 once online
+$env:OFFLINE_MODE = "false"
+.\.venv\Scripts\python -c "from faster_whisper.utils import download_model; print(download_model('large-v3'))"
+Remove-Item Env:OFFLINE_MODE
+
+# 2. Verify CUDA, Vela, and offline_check
+.\.venv\Scripts\python -c "import torch; print('CUDA:', torch.cuda.is_available(), torch.cuda.get_device_name(0))"
+.\.venv-chip\Scripts\vela.exe --version
+cd module2_vision; ..\.venv\Scripts\python tools\offline_check.py --edge
+
+# 3. Run module3_edge unit tests
+cd ..\module3_edge; ..\.venv\Scripts\python -m pytest tests -q
